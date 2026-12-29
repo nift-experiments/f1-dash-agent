@@ -1,0 +1,766 @@
+{
+  "campaign": "Operation 1.80 round two",
+  "experiment": "f1-dash",
+  "host": "Linode g8-dedicated-16-4 4 vCPU 16 GiB us-sea",
+  "nift": {
+    "version": "4.24.0",
+    "sha256": "43f8c7767b05923360f1ea9abf7c6754eb75179188ad608fa379af79aa637b92"
+  },
+  "faithful": {
+    "complete_cold_fast_build_sh": {
+      "repeats": 5,
+      "ok": true,
+      "wall_median_s": 0.8564,
+      "wall_min_s": 0.8481,
+      "wall_max_s": 0.8669,
+      "tree_rss_median_mib": 345.7,
+      "max_rss_median_mib": 103.25,
+      "samples": [
+        {
+          "wall_s": 0.8531,
+          "tree_rss_mib": 345.7,
+          "max_rss_mib": 108.9,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.8481,
+          "tree_rss_mib": 348.9,
+          "max_rss_mib": 103.58,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.8603,
+          "tree_rss_mib": 343.93,
+          "max_rss_mib": 103.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.8669,
+          "tree_rss_mib": 349.28,
+          "max_rss_mib": 101.05,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.8564,
+          "tree_rss_mib": 334.84,
+          "max_rss_mib": 101.77,
+          "rc": 0
+        }
+      ]
+    },
+    "breakdown_cold_fast": {
+      "ok": true,
+      "wall_total_s": 0.8844,
+      "peak_tree_rss_mib": 347.91,
+      "peak_max_rss_mib": 108.68,
+      "stages": [
+        {
+          "stage": "client_ssr_render",
+          "cmd": "node scripts/build-fast.mjs",
+          "rc": 0,
+          "wall_s": 0.8714,
+          "max_rss_mib": 108.68,
+          "tree_rss_mib": 347.91,
+          "stdout_tail": "{\"ok\":true,\"seconds\":0.725,\"stages\":{\"client_js\":0.354,\"css\":0.152,\"ssr\":0.031,\"render_static\":0.189},\"bytes\":{\"app_js\":2309468,\"app_css\":107064,\"ssr_js\":63329},\"css_inputs\":[\"app/styles/globals.css\",\"node_modules/maplibre-gl/dist/maplibre-gl.css\"]}\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "nift",
+          "cmd": "/root/bin/nift-4.24.0 build --all",
+          "rc": 0,
+          "wall_s": 0.013,
+          "max_rss_mib": 9.12,
+          "tree_rss_mib": 1.57,
+          "stdout_tail": "\ud83d\udce6 9 files built successfully\ntime taken: 0.00293 seconds\n",
+          "stderr_tail": ""
+        }
+      ]
+    },
+    "output": {
+      "files": 94,
+      "bytes": 4787978
+    },
+    "bundle_bytes": 2309468,
+    "css_bytes": 107064,
+    "complete_cold_vite_legacy": {
+      "repeats": 3,
+      "ok": true,
+      "wall_median_s": 5.7356,
+      "wall_min_s": 5.7205,
+      "wall_max_s": 5.784,
+      "tree_rss_median_mib": 815.09,
+      "max_rss_median_mib": 607.44,
+      "samples": [
+        {
+          "wall_s": 5.7205,
+          "tree_rss_mib": 812.54,
+          "max_rss_mib": 604.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 5.784,
+          "tree_rss_mib": 831.93,
+          "max_rss_mib": 629.29,
+          "rc": 0
+        },
+        {
+          "wall_s": 5.7356,
+          "tree_rss_mib": 815.09,
+          "max_rss_mib": 607.44,
+          "rc": 0
+        }
+      ]
+    },
+    "fast_vs_legacy_html_identical": false,
+    "fast_vs_legacy_html_diff_files": [],
+    "nift_only_full_render": {
+      "repeats": 10,
+      "ok": true,
+      "wall_median_s": 0.0131,
+      "wall_min_s": 0.013,
+      "wall_max_s": 0.0138,
+      "tree_rss_median_mib": 1.56,
+      "tree_rss_max_mib": 1.57,
+      "max_rss_median_mib": 9.13,
+      "samples": [
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.89,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 9.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0138,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.14,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build --all",
+        "rc": 0,
+        "wall_s": 0.0131,
+        "max_rss_mib": 9.14,
+        "tree_rss_mib": 1.56,
+        "stdout_tail": "\ud83d\udce6 9 files built successfully\ntime taken: 0.002901 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "nift_noop": {
+      "repeats": 20,
+      "ok": true,
+      "wall_median_s": 0.0132,
+      "wall_min_s": 0.0126,
+      "wall_max_s": 0.0135,
+      "tree_rss_median_mib": 1.56,
+      "tree_rss_max_mib": 1.57,
+      "max_rss_median_mib": 8.13,
+      "samples": [
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.13,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0129,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 7.95,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0129,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.45,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0129,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.13,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.32,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0134,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.13,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0135,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0126,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0128,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0134,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build",
+        "rc": 0,
+        "wall_s": 0.0134,
+        "max_rss_mib": 8.12,
+        "tree_rss_mib": 1.57,
+        "stdout_tail": "\u2713 9 tracked files are up to date\ntime taken: 0.001774 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "targeted_dashboard": {
+      "repeats": 20,
+      "ok": true,
+      "wall_median_s": 0.0132,
+      "wall_min_s": 0.0126,
+      "wall_max_s": 0.0134,
+      "tree_rss_median_mib": 1.56,
+      "tree_rss_max_mib": 1.57,
+      "max_rss_median_mib": 8.38,
+      "samples": [
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0134,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0126,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build dashboard/",
+        "rc": 0,
+        "wall_s": 0.0132,
+        "max_rss_mib": 8.38,
+        "tree_rss_mib": 1.57,
+        "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.001653 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "content_edit": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.013,
+      "max_rss_mib": 8.99,
+      "tree_rss_mib": 1.56,
+      "stdout_tail": "built help/\n    \u21b3 dependency changed: content/help/index.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.002694 seconds\n",
+      "stderr_tail": ""
+    },
+    "component_edit_fast_build": {
+      "cmd": "bash scripts/build.sh",
+      "rc": 0,
+      "wall_s": 0.8658,
+      "max_rss_mib": 104.85,
+      "tree_rss_mib": 358.98,
+      "stdout_tail": "\u2713 9 tracked files are up to date\ntime taken: 0.002041 seconds\n",
+      "stderr_tail": ""
+    },
+    "template_edit": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.0132,
+      "max_rss_mib": 9.68,
+      "tree_rss_mib": 1.56,
+      "stdout_tail": "built schedule/\n    \u21b3 dependency changed: templates/app.html\nbuilt dashboard/\n    \u21b3 dependency changed: templates/app.html\nbuilt dashboard/settings/\n    \u21b3 dependency changed: templates/app.html\nbuilt dashboard/standings/\n    \u21b3 dependency changed: templates/app.html\nbuilt dashboard/track-map/\n    \u21b3 dependency changed: templates/app.html\nbuilt dashboard/weather/\n    \u21b3 dependency changed: templates/app.html\nbuilt dashboard/driver/\n    \u21b3 dependency changed: templates/app.html\n\ud83d\udce6 7 files rebuilt successfully\ntime taken: 0.003766 seconds\n",
+      "stderr_tail": ""
+    },
+    "verify": {
+      "cmd": "python3 scripts/verify.py",
+      "rc": 0,
+      "wall_s": 0.037,
+      "max_rss_mib": 16.62,
+      "tree_rss_mib": 13.98,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"issues\": [],\n  \"routes\": 9,\n  \"checks\": {\n    \"Race Control\": true,\n    \"Settings\": true,\n    \"Map\": true,\n    \"TRACK LIMITS\": true\n  },\n  \"output_bytes\": 4787978,\n  \"bundle_bytes\": 2309468\n}\n",
+      "stderr_tail": ""
+    }
+  },
+  "agent": {
+    "complete_cold": {
+      "repeats": 10,
+      "ok": true,
+      "wall_median_s": 0.0132,
+      "wall_min_s": 0.0127,
+      "wall_max_s": 0.0137,
+      "tree_rss_median_mib": 1.56,
+      "tree_rss_max_mib": 1.57,
+      "max_rss_median_mib": 9.0,
+      "samples": [
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0134,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0129,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0127,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 9.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0127,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0135,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0137,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build --all",
+        "rc": 0,
+        "wall_s": 0.0136,
+        "max_rss_mib": 8.62,
+        "tree_rss_mib": 1.57,
+        "stdout_tail": "\ud83d\udce6 9 files built successfully\ntime taken: 0.003446 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "nift_noop": {
+      "repeats": 20,
+      "ok": true,
+      "wall_median_s": 0.0134,
+      "wall_min_s": 0.0127,
+      "wall_max_s": 0.0137,
+      "tree_rss_median_mib": 1.56,
+      "tree_rss_max_mib": 1.57,
+      "max_rss_median_mib": 8.12,
+      "samples": [
+        {
+          "wall_s": 0.0135,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0127,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.06,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0134,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0135,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.17,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0137,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0135,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0134,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0134,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.32,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0134,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 7.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.44,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.06,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0128,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0134,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0135,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build",
+        "rc": 0,
+        "wall_s": 0.0135,
+        "max_rss_mib": 8.12,
+        "tree_rss_mib": 1.57,
+        "stdout_tail": "\u2713 9 tracked files are up to date\ntime taken: 0.001752 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "content_edit": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.0133,
+      "max_rss_mib": 8.7,
+      "tree_rss_mib": 1.56,
+      "stdout_tail": "built help/\n    \u21b3 dependency changed: content/help/index.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.002716 seconds\n",
+      "stderr_tail": ""
+    },
+    "output": {
+      "files": 76,
+      "bytes": 1822391
+    },
+    "verify": {
+      "cmd": "python3 scripts/verify.py",
+      "rc": 0,
+      "wall_s": 0.0244,
+      "max_rss_mib": 12.12,
+      "tree_rss_mib": 12.6,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"issues\": [],\n  \"routes\": 9,\n  \"checks\": {\n    \"NO CONNECTION\": true,\n    \"NO SESSION\": true,\n    \"LIVE TIMING DATA\": true,\n    \"RACE CONTROL MESSAGES\": true,\n    \"TEAM RADIO\": true,\n    \"TRACK LIMITS\": true,\n    \"Championship\": true\n  },\n  \"output_bytes\": 1822391,\n  \"bundle_bytes\": 39174\n}\n",
+      "stderr_tail": ""
+    }
+  },
+  "upstream_next_round1_reference": {
+    "note": "Round-one clean Next.js 16.5 build measured 14.43 s median, 1013 MiB tree RSS on the same host class; upstream is a dynamic server app and not a static publication boundary.",
+    "source": "benchmarks/f1-dash.json in repository round-one archive"
+  }
+}

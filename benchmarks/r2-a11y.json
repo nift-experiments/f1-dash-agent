@@ -1,0 +1,224 @@
+{
+  "results": [
+    {
+      "label": "f1db-faithful/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "f1db-faithful/drivers/max-verstappen/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "f1db-faithful/races/2026-23-abu-dhabi/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "f1db-faithful/search/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "f1db-agent/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "f1db-agent/drivers/max-verstappen/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "f1db-agent/races/2026-23-abu-dhabi/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "f1db-agent/search/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "fastf1-faithful/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "fastf1-faithful/api_reference/session.html",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "fastf1-faithful/gen_modules/examples_gallery/telemetry/plot_speed_traces.html",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "fastf1-faithful/search.html",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "fastf1-agent/",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 1,
+          "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        }
+      ],
+      "count": 1,
+      "serious": 1,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "fastf1-agent/api_reference/session.html",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.52 (foreground color: #ff7f2a, background color: #ffffff, font size: 12.0pt ("
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 3,
+          "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "id": "summary-name",
+          "impact": "serious",
+          "nodes": 8,
+          "failure": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labe"
+        }
+      ],
+      "count": 3,
+      "serious": 3,
+      "mobile_overflow_px": 98
+    },
+    {
+      "label": "fastf1-agent/gen_modules/examples_gallery/telemetry/plot_speed_traces.html",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.52 (foreground color: #ff7f2a, background color: #ffffff, font size: 12.0pt ("
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 3,
+          "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "id": "summary-name",
+          "impact": "serious",
+          "nodes": 5,
+          "failure": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labe"
+        }
+      ],
+      "count": 3,
+      "serious": 3,
+      "mobile_overflow_px": 258
+    },
+    {
+      "label": "fastf1-agent/search.html",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 1,
+          "failure": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        }
+      ],
+      "count": 1,
+      "serious": 1,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "monaco-faithful/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "monaco-agent/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "f1dash-faithful/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "f1dash-faithful/dashboard/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "f1dash-faithful/dashboard/settings/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "f1dash-agent/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "f1dash-agent/dashboard/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    },
+    {
+      "label": "f1dash-agent/dashboard/settings/",
+      "violations": [],
+      "count": 0,
+      "serious": 0,
+      "mobile_overflow_px": 0
+    }
+  ]
+}
