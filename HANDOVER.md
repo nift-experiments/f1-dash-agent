@@ -320,10 +320,12 @@ Prefer documented Nift behaviour and the existing project structure over guessin
 
 ## Current project handover — f1-dash-agent (agent-optimised)
 
-- Status: implementation and verification complete; benchmark/publication campaign in progress (2026-12-30).
+- Status: complete engineering migration, Linode benchmarks, verification and Nift Labs report publication (2026-12-29/30).
 - Upstream pinned at `7d566ab79e21a2a40da6f8dcd961a397cffe86a3` from https://github.com/slowlydev/f1-dash.
 - Nift v4.24.0 binary SHA-256 `43f8c7767b05923360f1ea9abf7c6754eb75179188ad608fa379af79aa637b92`.
 - Architecture: Agent-optimised experimental migration with a zero-dependency vanilla ES-module frontend, compact shared template, native DecompressionStream decoding and a zero-dependency Node replay server compatible with the retained protocol.
 - Reproduction: see `README.md` and `docs/`.
 - Verification: run `python3 scripts/verify.py` after building. Browser/fixture checks and benchmark receipts live in the campaign evidence.
 - Do not compare dynamic server-rendered upstream routes with pre-generated Nift routes without qualification.
+- Final benchmark summary: Experiment A agent: 9 routes; complete publication 13.7 ms; zero frontend deps; 23/23 browser checks; Lighthouse 87/100/100/100 and axe 0; benchmarks in benchmarks/, report https://lab.nift.dev/sites/f1-dash/.
+- Infrastructure: single shared Linode g8-dedicated-16-4 3.765 h, estimated $0.79 total; instance deleted and no campaign resources remain. Raw evidence: benchmarks/ and verification/.
