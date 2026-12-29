@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" data-route="$[html_escape(page.name)]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$[html_escape(title)]</title>
+<meta name="description" content="f1-dash real-time Formula 1 telemetry and timing dashboard. Agent-optimised Nift v4.24.0 migration experiment.">
+<meta name="generator" content="Nift">
+<link rel="icon" href="/favicon.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/assets/app.css">
+<script>window.F1DASH_CONFIG={LIVE_URL:location.hostname==="127.0.0.1"||location.hostname==="localhost"?"http://127.0.0.1:4000":"",API_URL:location.hostname==="127.0.0.1"||location.hostname==="localhost"?"http://127.0.0.1:4001":"",MAP_API_BASE:""};</script>
+</head>
+<body class="route-$[html_escape(page.name)]">
+@if(!page.name.starts_with("dashboard")){<nav class="sitenav"><a href="/">Home</a><a href="/dashboard/">Dashboard</a><a href="/schedule/">Schedule</a><a href="/help/">Help</a><span class="spacer"></span><a href="https://github.com/slowlydev/f1-dash" target="_blank" rel="noreferrer">GitHub</a></nav>}
+@content
+<script type="module" src="/assets/app.js"></script>
+</body>
+</html>

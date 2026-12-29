@@ -1,0 +1,28 @@
+{
+  "cargo_build": {
+    "rc": 0,
+    "wall_s": 96.4999,
+    "max_rss_mib": 433.53,
+    "tree_rss_mib": 1235.89,
+    "stderr_tail": "  Compiling tokio-tungstenite v0.28.0\n   Compiling async-lock v3.5.0\n   Compiling uuid v1.29.3\n   Compiling tower-http v0.7.1\n   Compiling tokio-stream v0.1.19\n   Compiling async-stream-impl v0.3.6\n   Compiling iana-time-zone v0.1.65\n   Compiling web-time v1.1.0\n   Compiling cached_proc_macro_types v3.1.0\n   Compiling cached v4.2.0\n   Compiling chrono v0.4.45\n   Compiling async-stream v0.3.6\n   Compiling ical v0.11.0\n   Compiling rustls-webpki v0.103.17\n   Compiling regex v1.13.2\n   Compiling tokio-rustls v0.26.6\n   Compiling hyper-rustls v0.27.10\n   Compiling rustls-platform-verifier v0.7.1\n   Compiling reqwest v0.13.5\n   Compiling signalr v0.1.0 (/opt/work/repos/f1-dash/backend/signalr)\n   Compiling realtime v0.4.0 (/opt/work/repos/f1-dash/backend/realtime)\n   Compiling api v0.4.0 (/opt/work/repos/f1-dash/backend/api)\nwarning: unused dependency `async-stream`\n  --> realtime/Cargo.toml:23:1\n   |\n23 | async-stream = \"0.3.6\"\n   | ^^^^^^^^^^^^\n   |\n   = note: `cargo::unused_dependencies` is set to `warn` by default\nhelp: consider removing the dependency on `async-stream`\nwarning: `realtime` (manifest) generated 1 warning\n    Finished `release` profile [optimized] target(s) in 1m 36s\n"
+  },
+  "binaries": {
+    "api": {
+      "exists": true,
+      "bytes": 14753360
+    },
+    "realtime": {
+      "exists": true,
+      "bytes": 13138120
+    },
+    "simulator": {
+      "exists": false,
+      "bytes": null
+    }
+  },
+  "api_health": {
+    "status": 200,
+    "body": "{\"success\":true}"
+  },
+  "note": "retained upstream Rust api/realtime services built unmodified; live SignalR ingestion not exercised against public service"
+}

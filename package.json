@@ -1,0 +1,13 @@
+{
+  "name": "f1-dash-nift-agent",
+  "version": "4.0.7",
+  "private": true,
+  "description": "Agent-optimised Nift experimental migration of slowlydev/f1-dash (unofficial, not affiliated)",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "build": "nift build --all",
+    "start": "node server.mjs"
+  },
+  "engines": { "node": ">=20.0.0" }
+}

@@ -1,0 +1,1521 @@
+{
+  "experiment": "f1-dash",
+  "host": "Linode g8-dedicated-16-4 4 vCPU 16 GiB us-sea",
+  "nift": "4.24.0",
+  "deps_install": {
+    "faithful": {
+      "wall_s": 6.5959,
+      "tree_rss_mib": 471.0,
+      "ok": true
+    },
+    "agent": {
+      "wall_s": 0.0,
+      "note": "zero runtime dependencies"
+    }
+  },
+  "faithful": {
+    "cold_breakdown": {
+      "ok": true,
+      "wall_total_s": 6.2718,
+      "peak_tree_rss_mib": 811.5,
+      "peak_max_rss_mib": 611.21,
+      "stages": [
+        {
+          "stage": "vite-client",
+          "cmd": "npx vite build",
+          "rc": 0,
+          "wall_s": 5.4636,
+          "max_rss_mib": 611.21,
+          "tree_rss_mib": 811.5,
+          "stdout_tail": "vite v7.1.9 building for production...\ntransforming...\n\u2713 901 modules transformed.\nrendering chunks...\ncomputing gzip size...\npublic/assets/bmc-logo.svg                           7.65 kB \u2502 gzip:   3.47 kB\npublic/assets/app.css                              106.80 kB \u2502 gzip:  17.49 kB\npublic/assets/chunks/measure-DYYEwVSr.js             2.90 kB \u2502 gzip:   1.29 kB\npublic/assets/chunks/drag-measure-Dy5iKgqK.js       14.84 kB \u2502 gzip:   5.29 kB\npublic/assets/chunks/layout-fetched-DflLEAGV.js     37.20 kB \u2502 gzip:  11.90 kB\npublic/assets/app.js                             1,844.07 kB \u2502 gzip: 547.69 kB\n\u2713 built in 5.04s\n",
+          "stderr_tail": "\n\n\"/** Anchors a pattern source. The interpolation lives here rather than at the call site because\n * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it\n * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */\"\n\nin \"node_modules/zod/v4/core/regexes.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/zod/v4/core/util.js (400:0): A comment\n\n\"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle.\"\n\nin \"node_modules/zod/v4/core/util.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+        },
+        {
+          "stage": "vite-ssr",
+          "cmd": "npx vite build --ssr app/ssr.tsx --outDir dist-ssr",
+          "rc": 0,
+          "wall_s": 0.5755,
+          "max_rss_mib": 144.54,
+          "tree_rss_mib": 247.14,
+          "stdout_tail": "vite v7.1.9 building SSR bundle for production...\ntransforming...\n\u2713 36 modules transformed.\nrendering chunks...\ndist-ssr/app.js  55.30 kB\n\u2713 built in 189ms\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "render-static",
+          "cmd": "node scripts/render-static.mjs",
+          "rc": 0,
+          "wall_s": 0.2048,
+          "max_rss_mib": 81.07,
+          "tree_rss_mib": 82.04,
+          "stdout_tail": "/ 10624\n/help 34114\n",
+          "stderr_tail": "(node:20647) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///opt/work/repos/f1-dash/dist-ssr/app.js?t=1798560053126 is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /opt/work/repos/f1-dash/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+        },
+        {
+          "stage": "copy-map-worker",
+          "cmd": "cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/assets/maplibre-gl-worker.mjs && cp node_modules/maplibre-gl/dist/maplibre-gl-shared.mjs public/assets/maplibre-gl-shared.mjs",
+          "rc": 0,
+          "wall_s": 0.0137,
+          "max_rss_mib": 3.62,
+          "tree_rss_mib": 1.56,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "nift",
+          "cmd": "/root/bin/nift-4.24.0 build --all",
+          "rc": 0,
+          "wall_s": 0.0142,
+          "max_rss_mib": 8.75,
+          "tree_rss_mib": 1.56,
+          "stdout_tail": "\ud83d\udce6 9 files built successfully\ntime taken: 0.003296 seconds\n",
+          "stderr_tail": ""
+        }
+      ]
+    },
+    "complete_cold": {
+      "cmd": "bash scripts/build.sh --all",
+      "rc": 0,
+      "wall_s": 6.2698,
+      "max_rss_mib": 598.28,
+      "tree_rss_mib": 803.93,
+      "stdout_tail": "\ud83d\udce6 9 files built successfully\ntime taken: 0.003799 seconds\n",
+      "stderr_tail": "ved to avoid issues.\nnode_modules/zod/v4/core/util.js (400:0): A comment\n\n\"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle.\"\n\nin \"node_modules/zod/v4/core/util.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n(node:20739) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///opt/work/repos/f1-dash/dist-ssr/app.js?t=1798560059426 is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /opt/work/repos/f1-dash/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    "nift_only_full_render": {
+      "repeats": 10,
+      "ok": true,
+      "wall_median_s": 0.0132,
+      "wall_min_s": 0.013,
+      "wall_max_s": 0.0142,
+      "tree_rss_median_mib": 1.56,
+      "tree_rss_max_mib": 1.57,
+      "max_rss_median_mib": 8.89,
+      "samples": [
+        {
+          "wall_s": 0.0137,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.8,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.9,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.014,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.95,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.91,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.08,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0142,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.76,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.66,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.97,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build --all",
+        "rc": 0,
+        "wall_s": 0.0132,
+        "max_rss_mib": 8.88,
+        "tree_rss_mib": 1.56,
+        "stdout_tail": "\ud83d\udce6 9 files built successfully\ntime taken: 0.003054 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "warm": {
+      "repeats": 3,
+      "ok": true,
+      "wall_median_s": 6.2634,
+      "wall_min_s": 6.2617,
+      "wall_max_s": 6.2721,
+      "tree_rss_median_mib": 812.66,
+      "tree_rss_max_mib": 817.88,
+      "max_rss_median_mib": 605.78,
+      "samples": [
+        {
+          "wall_s": 6.2634,
+          "tree_rss_mib": 810.77,
+          "max_rss_mib": 605.78,
+          "rc": 0
+        },
+        {
+          "wall_s": 6.2617,
+          "tree_rss_mib": 817.88,
+          "max_rss_mib": 610.18,
+          "rc": 0
+        },
+        {
+          "wall_s": 6.2721,
+          "tree_rss_mib": 812.66,
+          "max_rss_mib": 603.64,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "bash scripts/build.sh",
+        "rc": 0,
+        "wall_s": 6.2721,
+        "max_rss_mib": 603.64,
+        "tree_rss_mib": 812.66,
+        "stdout_tail": "\u2713 9 tracked files are up to date\ntime taken: 0.002461 seconds\n",
+        "stderr_tail": "ce. The interpolation lives here rather than at the call site because\n * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it\n * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */\"\n\nin \"node_modules/zod/v4/core/regexes.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n(node:21145) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///opt/work/repos/f1-dash/dist-ssr/app.js?t=1798560084588 is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /opt/work/repos/f1-dash/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      }
+    },
+    "noop": {
+      "repeats": 20,
+      "ok": true,
+      "wall_median_s": 0.0132,
+      "wall_min_s": 0.013,
+      "wall_max_s": 0.014,
+      "tree_rss_median_mib": 1.56,
+      "tree_rss_max_mib": 1.57,
+      "max_rss_median_mib": 8.29,
+      "samples": [
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0134,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0138,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.7,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0138,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0138,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.32,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0138,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.014,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.014,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.44,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 7.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build",
+        "rc": 0,
+        "wall_s": 0.013,
+        "max_rss_mib": 8.62,
+        "tree_rss_mib": 1.57,
+        "stdout_tail": "\u2713 9 tracked files are up to date\ntime taken: 0.001711 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "targeted": {
+      "repeats": 20,
+      "ok": true,
+      "wall_median_s": 0.0136,
+      "wall_min_s": 0.0128,
+      "wall_max_s": 0.0138,
+      "tree_rss_median_mib": 1.56,
+      "tree_rss_max_mib": 1.57,
+      "max_rss_median_mib": 8.44,
+      "samples": [
+        {
+          "wall_s": 0.0138,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0137,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0138,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0137,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0137,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0135,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0137,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0128,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0129,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0129,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0129,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0129,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0137,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0129,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build dashboard/",
+        "rc": 0,
+        "wall_s": 0.0132,
+        "max_rss_mib": 8.38,
+        "tree_rss_mib": 1.57,
+        "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.001974 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "content_edit": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.0138,
+      "max_rss_mib": 10.2,
+      "tree_rss_mib": 1.56,
+      "stdout_tail": "built help/\n    \u21b3 dependency changed: content/help/index.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.003255 seconds\n",
+      "stderr_tail": ""
+    },
+    "component_edit": {
+      "ok": true,
+      "wall_total_s": 6.3195,
+      "peak_tree_rss_mib": 833.89,
+      "peak_max_rss_mib": 632.73,
+      "stages": [
+        {
+          "stage": "vite-client",
+          "cmd": "npx vite build",
+          "rc": 0,
+          "wall_s": 5.5119,
+          "max_rss_mib": 632.73,
+          "tree_rss_mib": 833.89,
+          "stdout_tail": "vite v7.1.9 building for production...\ntransforming...\n\u2713 901 modules transformed.\nrendering chunks...\ncomputing gzip size...\npublic/assets/bmc-logo.svg                           7.65 kB \u2502 gzip:   3.47 kB\npublic/assets/app.css                              106.80 kB \u2502 gzip:  17.49 kB\npublic/assets/chunks/measure-DYYEwVSr.js             2.90 kB \u2502 gzip:   1.29 kB\npublic/assets/chunks/drag-measure-Dy5iKgqK.js       14.84 kB \u2502 gzip:   5.29 kB\npublic/assets/chunks/layout-fetched-DflLEAGV.js     37.20 kB \u2502 gzip:  11.90 kB\npublic/assets/app.js                             1,844.07 kB \u2502 gzip: 547.69 kB\n\u2713 built in 5.10s\n",
+          "stderr_tail": "\"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle.\"\n\nin \"node_modules/zod/v4/core/util.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/zod/v4/core/regexes.js (74:0): A comment\n\n\"/** Anchors a pattern source. The interpolation lives here rather than at the call site because\n * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it\n * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */\"\n\nin \"node_modules/zod/v4/core/regexes.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+        },
+        {
+          "stage": "vite-ssr",
+          "cmd": "npx vite build --ssr app/ssr.tsx --outDir dist-ssr",
+          "rc": 0,
+          "wall_s": 0.5711,
+          "max_rss_mib": 145.94,
+          "tree_rss_mib": 248.99,
+          "stdout_tail": "vite v7.1.9 building SSR bundle for production...\ntransforming...\n\u2713 36 modules transformed.\nrendering chunks...\ndist-ssr/app.js  55.30 kB\n\u2713 built in 190ms\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "render-static",
+          "cmd": "node scripts/render-static.mjs",
+          "rc": 0,
+          "wall_s": 0.2098,
+          "max_rss_mib": 80.96,
+          "tree_rss_mib": 82.52,
+          "stdout_tail": "/ 10624\n/help 34114\n",
+          "stderr_tail": "(node:21425) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///opt/work/repos/f1-dash/dist-ssr/app.js?t=1798560091466 is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /opt/work/repos/f1-dash/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+        },
+        {
+          "stage": "copy-map-worker",
+          "cmd": "cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/assets/maplibre-gl-worker.mjs && cp node_modules/maplibre-gl/dist/maplibre-gl-shared.mjs public/assets/maplibre-gl-shared.mjs",
+          "rc": 0,
+          "wall_s": 0.0134,
+          "max_rss_mib": 3.62,
+          "tree_rss_mib": 1.56,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "nift",
+          "cmd": "/root/bin/nift-4.24.0 build --all",
+          "rc": 0,
+          "wall_s": 0.0133,
+          "max_rss_mib": 9.0,
+          "tree_rss_mib": 1.57,
+          "stdout_tail": "\ud83d\udce6 9 files built successfully\ntime taken: 0.003724 seconds\n",
+          "stderr_tail": ""
+        }
+      ]
+    },
+    "template_edit": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.0137,
+      "max_rss_mib": 9.76,
+      "tree_rss_mib": 1.56,
+      "stdout_tail": "built schedule/\n    \u21b3 dependency changed: templates/app.html\nbuilt dashboard/\n    \u21b3 dependency changed: templates/app.html\nbuilt dashboard/settings/\n    \u21b3 dependency changed: templates/app.html\nbuilt dashboard/standings/\n    \u21b3 dependency changed: templates/app.html\nbuilt dashboard/track-map/\n    \u21b3 dependency changed: templates/app.html\nbuilt dashboard/weather/\n    \u21b3 dependency changed: templates/app.html\nbuilt dashboard/driver/\n    \u21b3 dependency changed: templates/app.html\n\ud83d\udce6 7 files rebuilt successfully\ntime taken: 0.003966 seconds\n",
+      "stderr_tail": ""
+    },
+    "add_page": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.014,
+      "max_rss_mib": 8.95,
+      "tree_rss_mib": 1.56,
+      "stdout_tail": "built bench-temp/\n    \u21b3 generated output is missing\n    \u21b3 page build metadata is missing\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.002845 seconds\n",
+      "stderr_tail": ""
+    },
+    "add_page_output_exists": true,
+    "remove_page": {
+      "cmd": "/root/bin/nift-4.24.0 rm bench-temp/",
+      "rc": 0,
+      "wall_s": 0.0137,
+      "max_rss_mib": 6.62,
+      "tree_rss_mib": 1.57,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    "remove_page_output_exists": false,
+    "batch_changes": {
+      "ok": true,
+      "wall_total_s": 6.3501,
+      "peak_tree_rss_mib": 806.31,
+      "peak_max_rss_mib": 603.48,
+      "stages": [
+        {
+          "stage": "vite-client",
+          "cmd": "npx vite build",
+          "rc": 0,
+          "wall_s": 5.538,
+          "max_rss_mib": 603.48,
+          "tree_rss_mib": 806.31,
+          "stdout_tail": "vite v7.1.9 building for production...\ntransforming...\n\u2713 901 modules transformed.\nrendering chunks...\ncomputing gzip size...\npublic/assets/bmc-logo.svg                           7.65 kB \u2502 gzip:   3.47 kB\npublic/assets/app.css                              106.80 kB \u2502 gzip:  17.49 kB\npublic/assets/chunks/measure-DYYEwVSr.js             2.90 kB \u2502 gzip:   1.29 kB\npublic/assets/chunks/drag-measure-Dy5iKgqK.js       14.84 kB \u2502 gzip:   5.29 kB\npublic/assets/chunks/layout-fetched-DflLEAGV.js     37.20 kB \u2502 gzip:  11.90 kB\npublic/assets/app.js                             1,844.07 kB \u2502 gzip: 547.69 kB\n\u2713 built in 5.10s\n",
+          "stderr_tail": "\"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle.\"\n\nin \"node_modules/zod/v4/core/util.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\nnode_modules/zod/v4/core/regexes.js (74:0): A comment\n\n\"/** Anchors a pattern source. The interpolation lives here rather than at the call site because\n * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it\n * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */\"\n\nin \"node_modules/zod/v4/core/regexes.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\n\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+        },
+        {
+          "stage": "vite-ssr",
+          "cmd": "npx vite build --ssr app/ssr.tsx --outDir dist-ssr",
+          "rc": 0,
+          "wall_s": 0.5692,
+          "max_rss_mib": 146.51,
+          "tree_rss_mib": 249.95,
+          "stdout_tail": "vite v7.1.9 building SSR bundle for production...\ntransforming...\n\u2713 36 modules transformed.\nrendering chunks...\ndist-ssr/app.js  55.30 kB\n\u2713 built in 185ms\n",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "render-static",
+          "cmd": "node scripts/render-static.mjs",
+          "rc": 0,
+          "wall_s": 0.2157,
+          "max_rss_mib": 80.27,
+          "tree_rss_mib": 82.23,
+          "stdout_tail": "/ 10624\n/help 34114\n",
+          "stderr_tail": "(node:21636) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///opt/work/repos/f1-dash/dist-ssr/app.js?t=1798560104228 is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /opt/work/repos/f1-dash/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+        },
+        {
+          "stage": "copy-map-worker",
+          "cmd": "cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/assets/maplibre-gl-worker.mjs && cp node_modules/maplibre-gl/dist/maplibre-gl-shared.mjs public/assets/maplibre-gl-shared.mjs",
+          "rc": 0,
+          "wall_s": 0.0133,
+          "max_rss_mib": 3.62,
+          "tree_rss_mib": 1.56,
+          "stdout_tail": "",
+          "stderr_tail": ""
+        },
+        {
+          "stage": "nift",
+          "cmd": "/root/bin/nift-4.24.0 build --all",
+          "rc": 0,
+          "wall_s": 0.0139,
+          "max_rss_mib": 8.75,
+          "tree_rss_mib": 1.56,
+          "stdout_tail": "\ud83d\udce6 9 files built successfully\ntime taken: 0.003753 seconds\n",
+          "stderr_tail": ""
+        }
+      ]
+    },
+    "output": {
+      "files": 98,
+      "bytes": 4370568
+    }
+  },
+  "agent": {
+    "complete_cold": {
+      "repeats": 20,
+      "ok": true,
+      "wall_median_s": 0.0137,
+      "wall_min_s": 0.0132,
+      "wall_max_s": 0.0145,
+      "tree_rss_median_mib": 1.56,
+      "tree_rss_max_mib": 1.57,
+      "max_rss_median_mib": 8.94,
+      "samples": [
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.014,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0138,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0135,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0135,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0141,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0145,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.014,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build --all",
+        "rc": 0,
+        "wall_s": 0.0139,
+        "max_rss_mib": 9.0,
+        "tree_rss_mib": 1.57,
+        "stdout_tail": "\ud83d\udce6 9 files built successfully\ntime taken: 0.003183 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "nift_only_full_render": {
+      "repeats": 20,
+      "ok": true,
+      "wall_median_s": 0.0137,
+      "wall_min_s": 0.0132,
+      "wall_max_s": 0.0145,
+      "tree_rss_median_mib": 1.56,
+      "tree_rss_max_mib": 1.57,
+      "max_rss_median_mib": 8.94,
+      "samples": [
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.014,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0138,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0135,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0135,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0141,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0145,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.014,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.88,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 9.0,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build --all",
+        "rc": 0,
+        "wall_s": 0.0139,
+        "max_rss_mib": 9.0,
+        "tree_rss_mib": 1.57,
+        "stdout_tail": "\ud83d\udce6 9 files built successfully\ntime taken: 0.003183 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "warm": {
+      "repeats": 20,
+      "ok": true,
+      "wall_median_s": 0.0133,
+      "wall_min_s": 0.013,
+      "wall_max_s": 0.0141,
+      "tree_rss_median_mib": 1.56,
+      "tree_rss_max_mib": 1.57,
+      "max_rss_median_mib": 8.53,
+      "samples": [
+        {
+          "wall_s": 0.014,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.014,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.014,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0141,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0141,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.55,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0141,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0141,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.014,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build",
+        "rc": 0,
+        "wall_s": 0.0132,
+        "max_rss_mib": 8.62,
+        "tree_rss_mib": 1.56,
+        "stdout_tail": "\u2713 9 tracked files are up to date\ntime taken: 0.001763 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "noop": {
+      "repeats": 20,
+      "ok": true,
+      "wall_median_s": 0.0135,
+      "wall_min_s": 0.013,
+      "wall_max_s": 0.0141,
+      "tree_rss_median_mib": 1.56,
+      "tree_rss_max_mib": 1.57,
+      "max_rss_median_mib": 8.12,
+      "samples": [
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0133,
+          "tree_rss_mib": 1.55,
+          "max_rss_mib": 8.57,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.44,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.55,
+          "max_rss_mib": 8.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0138,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.25,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 7.82,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0137,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.44,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0134,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.014,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0137,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0141,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.12,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.03,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0139,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.0,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 7.9,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.014,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 7.88,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build",
+        "rc": 0,
+        "wall_s": 0.014,
+        "max_rss_mib": 7.88,
+        "tree_rss_mib": 1.56,
+        "stdout_tail": "\u2713 9 tracked files are up to date\ntime taken: 0.001843 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "targeted": {
+      "repeats": 20,
+      "ok": true,
+      "wall_median_s": 0.0134,
+      "wall_min_s": 0.013,
+      "wall_max_s": 0.0137,
+      "tree_rss_median_mib": 1.56,
+      "tree_rss_max_mib": 1.57,
+      "max_rss_median_mib": 8.62,
+      "samples": [
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.013,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0137,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0137,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.57,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0136,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.38,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.5,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0137,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.62,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0131,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        },
+        {
+          "wall_s": 0.0132,
+          "tree_rss_mib": 1.56,
+          "max_rss_mib": 8.75,
+          "rc": 0
+        }
+      ],
+      "last": {
+        "cmd": "/root/bin/nift-4.24.0 build dashboard/",
+        "rc": 0,
+        "wall_s": 0.0132,
+        "max_rss_mib": 8.75,
+        "tree_rss_mib": 1.56,
+        "stdout_tail": "\ud83d\udce6 all 1 specified files built successfully\ntime taken: 0.001959 seconds\n",
+        "stderr_tail": ""
+      }
+    },
+    "content_edit": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.0132,
+      "max_rss_mib": 9.64,
+      "tree_rss_mib": 1.56,
+      "stdout_tail": "built help/\n    \u21b3 dependency changed: content/help/index.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.00296 seconds\n",
+      "stderr_tail": ""
+    },
+    "component_edit": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.0131,
+      "max_rss_mib": 8.62,
+      "tree_rss_mib": 1.56,
+      "stdout_tail": "\u2713 9 tracked files are up to date\ntime taken: 0.001644 seconds\n",
+      "stderr_tail": ""
+    },
+    "template_edit": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.0132,
+      "max_rss_mib": 9.5,
+      "tree_rss_mib": 1.56,
+      "stdout_tail": "built /\n    \u21b3 dependency changed: templates/page.html\nbuilt help/\n    \u21b3 dependency changed: templates/page.html\nbuilt schedule/\n    \u21b3 dependency changed: templates/page.html\nbuilt dashboard/\n    \u21b3 dependency changed: templates/page.html\nbuilt dashboard/settings/\n    \u21b3 dependency changed: templates/page.html\nbuilt dashboard/standings/\n    \u21b3 dependency changed: templates/page.html\nbuilt dashboard/track-map/\n    \u21b3 dependency changed: templates/page.html\nbuilt dashboard/weather/\n    \u21b3 dependency changed: templates/page.html\nbuilt dashboard/driver/\n    \u21b3 dependency changed: templates/page.html\n\ud83d\udce6 9 files rebuilt successfully\ntime taken: 0.004205 seconds\n",
+      "stderr_tail": ""
+    },
+    "add_page": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.0139,
+      "max_rss_mib": 8.75,
+      "tree_rss_mib": 1.56,
+      "stdout_tail": "built bench-temp/\n    \u21b3 generated output is missing\n    \u21b3 page build metadata is missing\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 0.003041 seconds\n",
+      "stderr_tail": ""
+    },
+    "add_page_output_exists": true,
+    "remove_page": {
+      "cmd": "/root/bin/nift-4.24.0 rm bench-temp/",
+      "rc": 0,
+      "wall_s": 0.0132,
+      "max_rss_mib": 6.38,
+      "tree_rss_mib": 1.57,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    "remove_page_output_exists": false,
+    "batch_changes": {
+      "cmd": "/root/bin/nift-4.24.0 build",
+      "rc": 0,
+      "wall_s": 0.0132,
+      "max_rss_mib": 9.12,
+      "tree_rss_mib": 1.56,
+      "stdout_tail": "built /\n    \u21b3 dependency changed: templates/page.html\nbuilt help/\n    \u21b3 dependency changed: content/help/index.html\n    \u21b3 dependency changed: templates/page.html\nbuilt schedule/\n    \u21b3 dependency changed: templates/page.html\nbuilt dashboard/\n    \u21b3 dependency changed: templates/page.html\nbuilt dashboard/settings/\n    \u21b3 dependency changed: templates/page.html\nbuilt dashboard/standings/\n    \u21b3 dependency changed: templates/page.html\nbuilt dashboard/track-map/\n    \u21b3 dependency changed: templates/page.html\nbuilt dashboard/weather/\n    \u21b3 dependency changed: templates/page.html\nbuilt dashboard/driver/\n    \u21b3 dependency changed: templates/page.html\n\ud83d\udce6 9 files rebuilt successfully\ntime taken: 0.004386 seconds\n",
+      "stderr_tail": ""
+    },
+    "output": {
+      "files": 76,
+      "bytes": 1822016
+    }
+  },
+  "upstream_next": {
+    "complete_cold": {
+      "repeats": 3,
+      "ok": [
+        14.5859,
+        14.4317,
+        14.345
+      ],
+      "wall_median_s": 14.4317,
+      "wall_min_s": 14.345,
+      "wall_max_s": 14.5859,
+      "tree_rss_median_mib": 1013.39,
+      "max_rss_median_mib": 801.94,
+      "samples": [
+        {
+          "wall_s": 14.5859,
+          "tree_rss_mib": 1022.86,
+          "max_rss_mib": 801.94,
+          "rc": 0
+        },
+        {
+          "wall_s": 14.4317,
+          "tree_rss_mib": 1004.5,
+          "max_rss_mib": 792.05,
+          "rc": 0
+        },
+        {
+          "wall_s": 14.345,
+          "tree_rss_mib": 1013.39,
+          "max_rss_mib": 809.74,
+          "rc": 0
+        }
+      ]
+    },
+    "warm": {
+      "repeats": 3,
+      "ok": [
+        3.6236,
+        3.741,
+        3.5945
+      ],
+      "wall_median_s": 3.6236,
+      "wall_min_s": 3.5945,
+      "wall_max_s": 3.741,
+      "tree_rss_median_mib": 614.76,
+      "max_rss_median_mib": 446.91,
+      "samples": [
+        {
+          "wall_s": 3.6236,
+          "tree_rss_mib": 617.74,
+          "max_rss_mib": 454.43,
+          "rc": 0
+        },
+        {
+          "wall_s": 3.741,
+          "tree_rss_mib": 614.76,
+          "max_rss_mib": 446.91,
+          "rc": 0
+        },
+        {
+          "wall_s": 3.5945,
+          "tree_rss_mib": 614.35,
+          "max_rss_mib": 374.32,
+          "rc": 0
+        }
+      ]
+    },
+    "content_edit": {
+      "cmd": "./node_modules/.bin/next build",
+      "rc": 0,
+      "wall_s": 4.1921,
+      "max_rss_mib": 440.84,
+      "tree_rss_mib": 729.47,
+      "stdout_tail": "\u25b2 Next.js 16.5.0 (Turbopack)\n\u2713 Running next.config.ts took 187ms\n\n  Creating an optimized production build ...\n\u2713 Compiled successfully in 365ms\n  Running TypeScript ...\n  Finished TypeScript in 2.0s ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/15) ...\n  Generating static pages using 3 workers (3/15) \n  Generating static pages using 3 workers (7/15) \n  Generating static pages using 3 workers (11/15) \n\u2713 Generating static pages using 3 workers (15/15) in 444ms\n  Finalizing page optimization ...\n\nRoute (app)\n\u250c \u0192 /\n\u251c \u0192 /_not-found\n\u251c \u25cb /apple-icon.png\n\u251c \u0192 /dashboard\n\u251c \u0192 /dashboard/driver/[nr]\n\u251c \u0192 /dashboard/settings\n\u251c \u0192 /dashboard/standings\n\u251c \u0192 /dashboard/track-map\n\u251c \u0192 /dashboard/weather\n\u251c \u0192 /help\n\u251c \u25cb /icon.png\n\u251c \u25cb /opengraph-image.png\n\u251c \u0192 /schedule\n\u2514 \u25cb /twitter-image.png\n\n\n\u25cb  (Static)   prerendered as static content\n\u0192  (Dynamic)  server-rendered on demand\n\n",
+      "stderr_tail": ""
+    },
+    "component_edit": {
+      "cmd": "./node_modules/.bin/next build",
+      "rc": 0,
+      "wall_s": 4.4202,
+      "max_rss_mib": 464.45,
+      "tree_rss_mib": 801.28,
+      "stdout_tail": "\u25b2 Next.js 16.5.0 (Turbopack)\n\u2713 Running next.config.ts took 174ms\n\n  Creating an optimized production build ...\n\u2713 Compiled successfully in 440ms\n  Running TypeScript ...\n  Finished TypeScript in 2.2s ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/15) ...\n  Generating static pages using 3 workers (3/15) \n  Generating static pages using 3 workers (7/15) \n  Generating static pages using 3 workers (11/15) \n\u2713 Generating static pages using 3 workers (15/15) in 428ms\n  Finalizing page optimization ...\n\nRoute (app)\n\u250c \u0192 /\n\u251c \u0192 /_not-found\n\u251c \u25cb /apple-icon.png\n\u251c \u0192 /dashboard\n\u251c \u0192 /dashboard/driver/[nr]\n\u251c \u0192 /dashboard/settings\n\u251c \u0192 /dashboard/standings\n\u251c \u0192 /dashboard/track-map\n\u251c \u0192 /dashboard/weather\n\u251c \u0192 /help\n\u251c \u25cb /icon.png\n\u251c \u25cb /opengraph-image.png\n\u251c \u0192 /schedule\n\u2514 \u25cb /twitter-image.png\n\n\n\u25cb  (Static)   prerendered as static content\n\u0192  (Dynamic)  server-rendered on demand\n\n",
+      "stderr_tail": ""
+    },
+    "add_page": {
+      "cmd": "./node_modules/.bin/next build",
+      "rc": 0,
+      "wall_s": 8.1983,
+      "max_rss_mib": 699.19,
+      "tree_rss_mib": 859.98,
+      "stdout_tail": "\u25b2 Next.js 16.5.0 (Turbopack)\n\u2713 Running next.config.ts took 184ms\n\n  Creating an optimized production build ...\n\u2713 Compiled successfully in 1699ms\n  Running TypeScript ...\n  Finished TypeScript in 4.7s ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/16) ...\n  Generating static pages using 3 workers (4/16) \n  Generating static pages using 3 workers (8/16) \n  Generating static pages using 3 workers (12/16) \n\u2713 Generating static pages using 3 workers (16/16) in 451ms\n  Finalizing page optimization ...\n\nRoute (app)\n\u250c \u0192 /\n\u251c \u0192 /_not-found\n\u251c \u25cb /apple-icon.png\n\u251c \u0192 /bench-temp\n\u251c \u0192 /dashboard\n\u251c \u0192 /dashboard/driver/[nr]\n\u251c \u0192 /dashboard/settings\n\u251c \u0192 /dashboard/standings\n\u251c \u0192 /dashboard/track-map\n\u251c \u0192 /dashboard/weather\n\u251c \u0192 /help\n\u251c \u25cb /icon.png\n\u251c \u25cb /opengraph-image.png\n\u251c \u0192 /schedule\n\u2514 \u25cb /twitter-image.png\n\n\n\u25cb  (Static)   prerendered as static content\n\u0192  (Dynamic)  server-rendered on demand\n\n",
+      "stderr_tail": ""
+    },
+    "remove_page": {
+      "cmd": "./node_modules/.bin/next build",
+      "rc": 0,
+      "wall_s": 8.2695,
+      "max_rss_mib": 688.07,
+      "tree_rss_mib": 849.23,
+      "stdout_tail": "\u25b2 Next.js 16.5.0 (Turbopack)\n\u2713 Running next.config.ts took 183ms\n\n  Creating an optimized production build ...\n\u2713 Compiled successfully in 1738ms\n  Running TypeScript ...\n  Finished TypeScript in 4.7s ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/15) ...\n  Generating static pages using 3 workers (3/15) \n  Generating static pages using 3 workers (7/15) \n  Generating static pages using 3 workers (11/15) \n\u2713 Generating static pages using 3 workers (15/15) in 433ms\n  Finalizing page optimization ...\n\nRoute (app)\n\u250c \u0192 /\n\u251c \u0192 /_not-found\n\u251c \u25cb /apple-icon.png\n\u251c \u0192 /dashboard\n\u251c \u0192 /dashboard/driver/[nr]\n\u251c \u0192 /dashboard/settings\n\u251c \u0192 /dashboard/standings\n\u251c \u0192 /dashboard/track-map\n\u251c \u0192 /dashboard/weather\n\u251c \u0192 /help\n\u251c \u25cb /icon.png\n\u251c \u25cb /opengraph-image.png\n\u251c \u0192 /schedule\n\u2514 \u25cb /twitter-image.png\n\n\n\u25cb  (Static)   prerendered as static content\n\u0192  (Dynamic)  server-rendered on demand\n\n",
+      "stderr_tail": ""
+    },
+    "output_next_bytes": {
+      "files": 1778,
+      "bytes": 143588404
+    },
+    "notes": "Upstream Next.js 16 build emits dynamic server-rendered routes; Nift publishes static shells/static routes."
+  }
+}

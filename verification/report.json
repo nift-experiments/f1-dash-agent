@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "issues": [],
+  "routes": 9,
+  "checks": {
+    "NO CONNECTION": true,
+    "NO SESSION": true,
+    "LIVE TIMING DATA": true,
+    "RACE CONTROL MESSAGES": true,
+    "TEAM RADIO": true,
+    "TRACK LIMITS": true,
+    "Championship": true
+  },
+  "output_bytes": 1822018,
+  "bundle_bytes": 39013
+}

@@ -1,0 +1,13 @@
+node_modules/
+public/index.html
+public/help/
+public/schedule/
+public/dashboard/
+.nift/public/
+.nift/*.json
+!/.nift/config.json
+!/.nift/tracked.json
+.nift/.lock
+.nift/identity-stage1/
+__pycache__/
+*.pyc

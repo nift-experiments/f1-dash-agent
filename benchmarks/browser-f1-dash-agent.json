@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "variant": "agent",
+  "checks": {
+    "home_content": true,
+    "help_content": true,
+    "schedule_content": true,
+    "connected": true,
+    "session": true,
+    "drivers_20": true,
+    "race_control": true,
+    "weather": true,
+    "radio": true,
+    "live_update_lap": true,
+    "live_update_race_control": true,
+    "map_svg": true,
+    "delay_syncing": true,
+    "delay_resumed": true,
+    "settings_page": true,
+    "settings_toggle": true,
+    "standings": true,
+    "track_map_page": true,
+    "weather_page": true,
+    "no_connection_after_drop": true,
+    "reconnected": true,
+    "mobile_no_page_overflow": true,
+    "no_console_pageerrors": true
+  },
+  "errors": [],
+  "mobile_overflow_px": 0
+}
